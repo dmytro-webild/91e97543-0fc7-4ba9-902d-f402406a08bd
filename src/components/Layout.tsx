@@ -14,15 +14,15 @@ export default function Layout() {
               href: "#home"
             },
             {
-              name: "Products",
-              href: "#pricing"
+              name: "Exploded View",
+              href: "#exploded-view"
             },
             {
-              name: "FAQ",
-              href: "#faq-lime-accordion-1"
+              name: "Product Range",
+              href: "#products"
             },
             {
-              name: "Contact",
+              name: "Request Quote",
               href: "#contact"
             }
           ]}
@@ -31,8 +31,8 @@ export default function Layout() {
             href: "#contact"
           }}
           secondaryButton={{
-            text: "Browse Parts",
-            href: "#pricing"
+            text: "Explore Parts",
+            href: "#products"
           }}
         />
       </header>
@@ -49,29 +49,25 @@ export default function Layout() {
               links: [
                 {
                   text: "Pumps & Seals",
-                  href: "#pricing"
+                  href: "#products"
                 },
                 {
                   text: "Valves & Actuators",
-                  href: "#pricing"
+                  href: "#products"
                 },
                 {
                   text: "Piping & Flanges",
-                  href: "#pricing"
+                  href: "#products"
                 },
                 {
                   text: "Deck Machinery Parts",
-                  href: "#pricing"
+                  href: "#products"
                 }
               ]
             },
             {
               title: "Support & Orders",
               links: [
-                {
-                  text: "Procurement FAQ",
-                  href: "#faq-lime-accordion-1"
-                },
                 {
                   text: "Request a Quote",
                   href: "#contact"
