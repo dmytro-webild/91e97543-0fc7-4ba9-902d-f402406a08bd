@@ -121,11 +121,13 @@ export default function HeroMarineStudio() {
                 gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
                 style={{ position: "absolute", inset: 0 }}
               >
-                <ambientLight intensity={0.7} />
-                <directionalLight position={[6, 4, 5]} intensity={2.2} color="#ffffff" castShadow />
-                <directionalLight position={[-6, 2, -3]} intensity={1.2} color="#60a5fa" />
-                <spotLight position={[0, 8, 2]} intensity={1.8} angle={0.5} penumbra={0.8} color="#ffffff" />
-                <pointLight position={[0, -2, 4]} intensity={0.5} color="#94a3b8" />
+                <ambientLight intensity={0.85} />
+                {/* Stronger side key light */}
+                <directionalLight position={[8, 3, 5]} intensity={3.2} color="#ffffff" castShadow />
+                {/* Soft rim light to accentuate casing, flanges, shaft and ribs against navy background */}
+                <directionalLight position={[-7, 4, -5]} intensity={2.2} color="#93c5fd" />
+                <spotLight position={[1, 8, 3]} intensity={2.0} angle={0.6} penumbra={0.7} color="#ffffff" />
+                <pointLight position={[-2, -2, 4]} intensity={0.8} color="#cbd5e1" />
 
                 <Suspense fallback={null}>
                   <group rotation={[rotationX, rotationY, 0]} scale={0.95}>

@@ -11,19 +11,19 @@ interface ProductItem {
 const PRODUCTS: ProductItem[] = [
   {
     name: "Pumps & Seals",
-    description: "High-efficiency seawater centrifugal pumps and mechanical seal kits for vessel systems.",
+    description: "Seawater pumps, mechanical seals and replacement kits for vessel systems.",
   },
   {
     name: "Valves & Actuators",
-    description: "Durable control valves, butterfly valves, and pneumatic actuators for marine fluid handling.",
+    description: "Control valves, butterfly valves and actuators for marine fluid handling.",
   },
   {
     name: "Piping & Flanges",
-    description: "Standardized marine piping components, round flanges, and heavy-duty connectors for offshore.",
+    description: "Marine piping components, flanges and connectors for vessels and offshore.",
   },
   {
     name: "Deck Machinery Parts",
-    description: "Heavy-duty replacement parts and spares for winches, capstans, and deck equipment.",
+    description: "Replacement parts for winches, capstans and deck equipment.",
   },
 ];
 
