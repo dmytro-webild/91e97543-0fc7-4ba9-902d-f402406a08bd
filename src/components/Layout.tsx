@@ -42,7 +42,7 @@ export default function Layout() {
       <footer data-webild-section="Footer" data-section="footer">
         <FooterNotchReveal
           brand="JIN MARINE SYSTEMS"
-          note="Supplier of high-quality marine centrifugal pumps, valves, and replacement components for vessels and offshore facilities."
+          note="Supplier of marine pumps, valves and replacement components for vessels and offshore facilities."
           columns={[
             {
               title: "Products",
@@ -79,16 +79,7 @@ export default function Layout() {
               ]
             }
           ]}
-          socials={[
-            {
-              text: "LinkedIn",
-              href: "#"
-            },
-            {
-              text: "Email Sales",
-              href: "mailto:sales@jinmarine.com"
-            }
-          ]}
+          socials={[]}
           copyright="© 2026 JIN MARINE SYSTEMS. All rights reserved."
           legal="Privacy Policy, Terms of Supply"
         />

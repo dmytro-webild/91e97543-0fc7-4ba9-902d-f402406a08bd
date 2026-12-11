@@ -97,8 +97,8 @@ export default function MarinePumpModel({ explode = 0, onHoverPart }: MarinePump
   const shaftGeom = useMemo(() => new THREE.CylinderGeometry(0.12, 0.12, 3.2, 32), []);
   const couplingGeom = useMemo(() => new THREE.CylinderGeometry(0.32, 0.32, 0.45, 32), []);
   const motorBodyGeom = useMemo(() => new THREE.CylinderGeometry(0.85, 0.85, 1.8, 36), []);
-  const motorFinGeom = useMemo(() => new THREE.BoxGeometry(0.04, 1.6, 0.12), []);
-  const motorBoxGeom = useMemo(() => new THREE.BoxGeometry(0.5, 0.35, 0.45), []);
+  const motorFinGeom = useMemo(() => new THREE.BoxGeometry(1.6, 0.06, 0.03), []);
+  const motorBoxGeom = useMemo(() => new THREE.BoxGeometry(0.5, 0.32, 0.45), []);
   const fanCoverGeom = useMemo(() => new THREE.CylinderGeometry(0.86, 0.78, 0.4, 32), []);
 
   // Geometries for Baseplate
@@ -182,7 +182,7 @@ export default function MarinePumpModel({ explode = 0, onHoverPart }: MarinePump
       <group
         position={[impellerOffsetX - 0.7, 0, 0]}
         rotation={[0, 0, Math.PI / 2]}
-        onPointerOver={() => onHoverPart?.("Centrifugal Impeller")}
+        onPointerOver={() => onHoverPart?.("Impeller")}
         onPointerOut={() => onHoverPart?.(null)}
       >
         <mesh geometry={impellerHubGeom} material={materials.impellerMat} castShadow />
@@ -201,7 +201,7 @@ export default function MarinePumpModel({ explode = 0, onHoverPart }: MarinePump
       <group
         position={[sealOffsetX - 0.1, 0, 0]}
         rotation={[0, 0, Math.PI / 2]}
-        onPointerOver={() => onHoverPart?.("Mechanical Shaft Seal")}
+        onPointerOver={() => onHoverPart?.("Mechanical Seal")}
         onPointerOut={() => onHoverPart?.(null)}
       >
         <mesh geometry={sealHousingGeom} material={materials.sealMat} castShadow />
@@ -212,7 +212,7 @@ export default function MarinePumpModel({ explode = 0, onHoverPart }: MarinePump
       {/* 5. DRIVE SHAFT & COUPLING */}
       <group
         position={[shaftOffsetX + 0.4, 0, 0]}
-        onPointerOver={() => onHoverPart?.("Drive Shaft")}
+        onPointerOver={() => onHoverPart?.("Shaft")}
         onPointerOut={() => onHoverPart?.(null)}
       >
         {/* Stainless Steel Main Shaft */}
@@ -231,9 +231,10 @@ export default function MarinePumpModel({ explode = 0, onHoverPart }: MarinePump
         {/* Cylindrical Stator Frame */}
         <mesh geometry={motorBodyGeom} material={materials.motorMat} rotation={[0, 0, Math.PI / 2]} castShadow receiveShadow />
 
-        {/* 16 Cooling Fins / Ribs around stator */}
-        {Array.from({ length: 16 }).map((_, i) => {
-          const rad = (i * Math.PI * 2) / 16;
+        {/* Ribs / Fins around stator cylinder (excluding top surface where terminal box rests) */}
+        {Array.from({ length: 14 }).map((_, i) => {
+          const angleDeg = 25 + (i * 310) / 13;
+          const rad = (angleDeg * Math.PI) / 180;
           return (
             <group key={`fin-${i}`} rotation={[rad, 0, 0]}>
               <mesh geometry={motorFinGeom} material={materials.motorMat} position={[0, 0.88, 0]} />
@@ -241,9 +242,8 @@ export default function MarinePumpModel({ explode = 0, onHoverPart }: MarinePump
           );
         })}
 
-        {/* Top-Mounted Electrical Terminal Box */}
-        <mesh geometry={motorBoxGeom} material={materials.motorMat} position={[0, 1.05, 0]} castShadow />
-        <mesh geometry={flangeRingGeom} material={materials.chromeMat} position={[0.15, 1.25, 0]} scale={[0.15, 0.15, 0.15]} />
+        {/* Clean Top-Mounted Electrical Terminal Box */}
+        <mesh geometry={motorBoxGeom} material={materials.motorMat} position={[0, 1.01, 0]} castShadow />
 
         {/* Rear Fan Cowl & Cover */}
         <mesh geometry={fanCoverGeom} material={materials.baseMat} position={[0.95, 0, 0]} rotation={[0, 0, Math.PI / 2]} castShadow />
